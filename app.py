@@ -1,16 +1,16 @@
 import streamlit as st
 import joblib
 
-# Load trained model and vectorizer
+
 vectorization = joblib.load("vectorizer.jb")
 model = joblib.load("lr_model.jb")
 
-# App title
+
 st.title("Fake News Detector")
 
 st.write("Enter a News Article below to check whether it is Fake or Real.")
 
-# Text input
+
 news_input = st.text_area("News Article", "")
 
 import re
@@ -27,18 +27,18 @@ def wordopt(text):
     text = re.sub(r'\w*\d\w*', '', text)
     return text
 
-# Button
+
 if st.button("Check News"):
     
     if news_input.strip():
         
-        # Preprocess input text
+        
         processed_input = wordopt(news_input)
         
-        # Transform input text
+        
         transform_input = vectorization.transform([processed_input])
         
-        # Predict
+        
         prediction = model.predict(transform_input)
         
         if prediction[0] == 1:
